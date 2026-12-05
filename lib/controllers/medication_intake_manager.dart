@@ -11,6 +11,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mona/controllers/supply_item_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -32,6 +33,7 @@ class MedicationIntakeManager {
 
   Future<void> takeMedication({
     required Decimal takenDose,
+    Date? scheduledDate,
     TimeOfDay? scheduledTime,
     required DateTime takenDateTime,
     MedicationSupplyItem? medicationItem,
@@ -52,6 +54,7 @@ class MedicationIntakeManager {
 
     await _medicationIntakeProvider.add(MedicationIntake(
       takenDose: takenDose,
+      scheduledDate: scheduledDate,
       scheduledTime: scheduledTime,
       takenDateTime: takenDateTime,
       takenTimeZone: tzName,

@@ -2,6 +2,7 @@
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Frozzie "Frozzie89"
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -13,6 +14,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -42,7 +44,9 @@ class TakeMedicationPage extends StatefulWidget {
 
   final TimeOfDay? scheduledTime;
 
-  TakeMedicationPage(this.schedule, {this.scheduledTime});
+  final Date? slotDate;
+
+  TakeMedicationPage(this.schedule, {this.scheduledTime, this.slotDate});
 
   @override
   State<TakeMedicationPage> createState() => _TakeMedicationPageState();
@@ -92,6 +96,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .takeMedication(
       takenDose: _takenDose,
+      scheduledDate: widget.slotDate ?? Date.today(),
       scheduledTime: widget.scheduledTime,
       takenDateTime: _takenDate.toUtc(),
       medicationItem: _selectedSupplyItem is MedicationSupplyItem
