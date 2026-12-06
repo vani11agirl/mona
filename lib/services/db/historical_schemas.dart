@@ -648,6 +648,12 @@ const Map<int, List<String>> _historicalSchemas = {
   ],
   25: [
     _supplyItemsV24,
+    _medicationIntakesV24,
+    _medicationSchedulesV21,
+    _bloodTestsV20,
+  ],
+  26: [
+    _supplyItemsV24,
     _medicationIntakesV25,
     _medicationSchedulesV21,
     _bloodTestsV20,

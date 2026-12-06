@@ -9,7 +9,7 @@ import 'package:mona/util/timezone_location.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-class DbUpgradeV25 implements DbUpgrade {
+class DbUpgradeV26 implements DbUpgrade {
   @override
   Future<void> upgrade(Database db, int oldVersion, int newVersion) async {
     await _addScheduledDateToMedicationIntakes(db);
