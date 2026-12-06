@@ -266,7 +266,7 @@ void main() {
       });
     });
 
-    group('getIntakesClaimingSlotsOn', () {
+    group('getIntakesForScheduleOn', () {
       final slotDate = Date(year: 2025, month: 9, day: 13);
 
       test('returns based on slot date, not taken date', () async {
