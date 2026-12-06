@@ -17,12 +17,16 @@ IntakeSlot? findSlot(
       slots.where((slot) => slot.schedule.id == scheduleId).toList();
   if (targetSlots.isEmpty) return null;
 
-  final slot = targetSlots.firstWhereOrNull((slot) =>
+  var slot = targetSlots.firstWhereOrNull((slot) =>
       (slot.date == scheduledTime.toDate &&
           (slot.time == null ||
               slot.time == TimeOfDay.fromDateTime(scheduledTime))));
-  if (slot == null) return null;
-  if (slot.intake != null) return null;
+
+  slot ??= targetSlots.firstWhereOrNull(
+      (slot) => (slot.time == TimeOfDay.fromDateTime(scheduledTime)));
+
+  slot ??= targetSlots.length == 1 ? targetSlots.first : null;
+  if (slot == null || slot.intake != null) return null;
 
   return slot;
 }
