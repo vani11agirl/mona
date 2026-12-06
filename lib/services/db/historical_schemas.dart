@@ -494,7 +494,7 @@ const String _medicationIntakesV24 = '''
     )
     ''';
 
-const String _medicationIntakesV25 = '''
+const String _medicationIntakesV26 = '''
     CREATE TABLE medication_intakes(
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       scheduledDate TEXT,
@@ -654,7 +654,7 @@ const Map<int, List<String>> _historicalSchemas = {
   ],
   26: [
     _supplyItemsV24,
-    _medicationIntakesV25,
+    _medicationIntakesV26,
     _medicationSchedulesV21,
     _bloodTestsV20,
   ],
